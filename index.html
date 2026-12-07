@@ -484,19 +484,7 @@ figcaption::before{content:"// "}
 
     </main>
 
-    <!-- command line (optional fun — the nav above works without it) -->
-    <div class="cmdline">
-      <div id="cmd-output" aria-live="polite"></div>
-      <form class="promptrow" id="cmd-form">
-        <input id="cmd" autocomplete="off" spellcheck="false" placeholder="type 'help' and hit enter">
-        <span class="cursor" aria-hidden="true"></span>
-      </form>
-    </div>
-  </div>
-</div>
-
 <div class="statusbar">
-  <span>Portfolio</span>
   <span><span class="on">● online</span> · <span id="clock">--:--:--</span></span>
 </div>
 
@@ -511,7 +499,7 @@ function route(){
     const n = a.dataset.nav;
     a.classList.toggle('active', n===h || (n==='work' && h.startsWith('artifact')));
   });
-  document.title = 'Alex [Last Name] — ' + h.replace('artifact-0','artifact '); // [EDIT] name
+  document.title = 'Alexander Humphrey — ' + h.replace('artifact-0','artifact '); // [EDIT] name
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange', route);
@@ -519,7 +507,7 @@ route();
 
 /* ---------- clock ---------- */
 setInterval(()=>{ document.getElementById('clock').textContent =
-  new Date().toLocaleTimeString('en-US',{hour12:false}); },1000);
+  new Date().toLocaleTimeString('en-US',{hour12:true}); },1000);
 
 /* ---------- command line ---------- */
 const out = document.getElementById('cmd-output');
